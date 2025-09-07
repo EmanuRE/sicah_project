@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reportes | SICAH Admin</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- CSS Admin -->
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <button id="sidebarToggle" class="sidebar-toggle" aria-label="Colapsar menú">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="sidebar-logo-text">SICAH</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="index.html" class="sidebar-link">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="mapa.html" class="sidebar-link">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Mapa</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="reportes.html" class="sidebar-link active">
+          <i class="fas fa-file-alt"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" id="logoutBtn" class="sidebar-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar Sesión</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left"></div>
+    <div class="header-right">
+      <span class="greeting">¡Hola, <strong id="userName">Usuario</strong>!</span>
+      <div class="profile-dropdown">
+        <button id="profileBtn" class="btn-icon" aria-label="Perfil">
+          <i class="fas fa-user-circle"></i>
+        </button>
+        <ul id="profileMenu" class="dropdown-menu">
+          <li><a href="perfil.html">Mi Perfil</a></li>
+          <li><a href="#" id="logoutBtnFooter">Cerrar Sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="table-section">
+      <h2 class="table-title">Reportes de Lecturas</h2>
+
+      <!-- Filtros -->
+      <div class="report-filters">
+        <label for="desde">Desde:
+          <input type="date" id="desde" />
+        </label>
+        <label for="hasta">Hasta:
+          <input type="date" id="hasta" />
+        </label>
+        <button id="btnExportExcel" class="btn-primary btn-sm">Exportar Excel</button>
+        <button id="btnExportPDF" class="btn-primary btn-sm">Exportar PDF</button>
+      </div>
+
+      <!-- Tabla + Paginación -->
+      <div class="data-table-container">
+        <div class="data-table-actions">
+          <input type="text" class="data-table-search" placeholder="🔍 Buscar..." />
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Contador</th>
+              <th>Valor (m³)</th>
+              <th>Fontanero</th>
+              <th>Fecha</th>
+              <th>Observación</th>
+            </tr>
+          </thead>
+          <tbody id="tablaReportesBody"></tbody>
+        </table>
+        <div class="data-table-pagination">
+          <button class="btn-icon data-table-prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <span class="data-table-page-info">
+            Página <span id="pageReportes">1</span> de
+            <span id="pagesReportes">1</span>
+          </span>
+          <button class="btn-icon data-table-next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/global.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>

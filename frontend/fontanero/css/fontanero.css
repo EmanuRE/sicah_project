@@ -1,0 +1,228 @@
+/* ================================
+   fontanero.css – Estilos Login
+   Mismo diseño que Admin
+   ================================ */
+
+/* ==== 1. Box-Sizing Global ==== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ==== 2. Variables de paleta ==== */
+:root {
+  --primario-1: #0077B6;
+  --primario-2: #52B788;
+  --texto-principal: #000000;
+  --texto-secundario: #2E2E2E;
+  --fondo-claro: #FFFFFF;
+}
+
+/* ==== 3. Animación de fondo (login) ==== */
+@keyframes gradientBG {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body.login-page {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(-45deg,
+    var(--primario-1),
+    var(--primario-2),
+    var(--primario-1),
+    var(--primario-2)
+  );
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(4px);
+}
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+.login-card {
+  background: rgba(255,255,255,0.7);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+.login-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 1.5rem;
+}
+.login-title h1 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--primario-1);
+  font-size: 2.5rem;
+  margin: 0;
+}
+.login-title span {
+  font-family: 'Roboto', sans-serif;
+  color: var(--primario-2);
+  font-size: 1rem;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(46,46,46,0.3);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primario-1);
+  box-shadow: 0 0 0 3px rgba(0,119,182,0.2);
+}
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--primario-1);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.5rem;
+}
+.btn-primary:hover {
+  background: #005f8a;
+}
+.error-msg {
+  color: #b00020;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Responsive login */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+  .login-title h1 {
+    font-size: 2rem;
+  }
+}
+.formulario-lectura {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.formulario-lectura .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.formulario-lectura label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--texto-principal);
+}
+
+.formulario-lectura input,
+.formulario-lectura textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: 'Roboto', sans-serif;
+}
+
+.formulario-lectura input:focus,
+.formulario-lectura textarea:focus {
+  outline: none;
+  border-color: var(--primario-1);
+  box-shadow: 0 0 0 2px rgba(0,119,182,0.2);
+}
+
+.lecturas-pendientes {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+/* ================================
+   Header Fontanero 
+   ================================ */
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--fondo-claro);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.header-left .greeting {
+  font-size: 1rem;
+  font-family: 'Roboto', sans-serif;
+  color: var(--texto-principal);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-right span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--texto-principal);
+}
+
+.btn-icon:hover {
+  color: var(--primario-1);
+}

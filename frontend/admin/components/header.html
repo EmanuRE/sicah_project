@@ -1,0 +1,26 @@
+<!-- components/header.html -->
+<header class="header">
+  <div class="header-left">
+    <!-- Botón para colapsar/expandir el sidebar -->
+    <button id="sidebarToggle" class="btn-icon" aria-label="Toggle sidebar">
+      <i class="fas fa-bars"></i>
+    </button>
+      <ol>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><span id="breadcrumbCurrent">Inicio</span></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="header-right">
+    <!-- Perfil de usuario -->
+    <div class="profile-dropdown">
+      <button id="profileBtn" class="btn-icon" aria-label="Perfil">
+        <i class="fas fa-user-circle"></i>
+      </button>
+      <ul id="profileMenu" class="dropdown-menu">
+        <li><a href="perfil.html">Mi Perfil</a></li>
+        <li><a href="#" id="logoutBtn">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

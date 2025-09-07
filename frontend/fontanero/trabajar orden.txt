@@ -1,0 +1,279 @@
+Documentación Completa de la PWA “Fontanero” y Ajustes en Backend
+Este documento resume todos los pasos, archivos, estructuras y cambios que introdujimos para convertir el módulo “Fontanero” en una PWA sólida, con login, captura offline, sincronización, header reutilizable, perfil de usuario y ajustes en el backend para exponer el perfil propio de cada fontanero.
+
+frontend/fontanero/
+├── assets/
+│   └── icons/                  # Iconos de la PWA
+│
+├── components/                 # Componentes HTML inyectables
+│   ├── header.html             # Header común con saludo y menú de perfil
+│   └── lectura-card.html       # Plantilla para mostrar lecturas offline (futuro)
+│
+├── css/
+│   └── fontanero.css           # Estilos (basados en admin.css, adaptados)
+│
+├── js/
+│   ├── app.js                  # Lógica global (header, menú perfil, captura/sync)
+│   ├── global.js               # Helpers (API_BASE_URL, auth headers, redirigir)
+│   ├── login.js                # Lógica de login (envía credenciales, guarda token)
+│   ├── captura.js              # Funciones auxiliares de UI para captura de lecturas
+│   ├── sync.js                 # Funciones auxiliares de UI para sincronización
+│   ├── perfil.js               # Lógica para cargar datos de “Mi Perfil”
+│   └── ui.js                   # Renderizado de listas de lecturas pendientes
+│
+├── offline_db/
+│   └── indexeddb.js            # CRUD completo de IndexedDB para lecturas offline
+│
+├── components/
+│   └── header.html             # Visto ya en components arriba
+│
+├── index.html                  # Captura de lectura (home del fontanero)
+├── login.html                  # Login PWA
+├── perfil.html                 # “Mi Perfil” para fontanero
+├── manifest.json               # Configuración PWA
+├── service-worker.js           # Caching y fallback offline
+└── README FONTANERO.txt        # Documentación específica del módulo
+
+
+Archivos Clave en Frontend
+1. components/header.html
+<header class="header">
+  <div class="header-left">
+    <span class="greeting">¡Hola, <strong id="userName"></strong>!</span>
+  </div>
+  <div class="header-right">
+    <span id="modo">Conectado</span>
+    <span id="pendientes">0</span>
+    <div class="profile-dropdown">
+      <button id="profileBtn" class="btn-icon"><i class="fas fa-user-circle"></i></button>
+      <ul id="profileMenu" class="dropdown-menu">
+        <li><button id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+#userName se completa dinámicamente.
+
+#modo, #pendientes muestran estado de conexión y número de lecturas offline.
+
+Perfil: icono 👤 y botón de logout.
+
+
+js/global.js
+
+// API base según entorno
+const API_BASE_URL = window.location.hostname.includes('localhost')
+  ? 'http://localhost:3000/api'
+  : 'https://tu-dominio-produccion.com/api';
+
+// Headers con JWT
+function getHeadersAuth() {
+  const token = localStorage.getItem('token');
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${token}`
+  };
+}
+
+// Redirige si no hay token en LS
+function redirigirSiNoToken() {
+  if (!localStorage.getItem('token')) {
+    alert('⚠️ Por favor inicia sesión.');
+    window.location.href = 'login.html';
+  }
+}
+
+// Otras utilidades...
+
+
+3. js/app.js
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const usuario_id = +localStorage.getItem('usuario_id') || 0;
+  if (!usuario_id) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Inyectar header y mostrar nombre
+  await cargarHeader();
+  mostrarNombreUsuario();
+
+  // Toggle menú perfil
+  document.getElementById('profileBtn')?.addEventListener('click', () => {
+    document.getElementById('profileMenu')?.classList.toggle('show');
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.profile-dropdown')) {
+      document.getElementById('profileMenu')?.classList.remove('show');
+    }
+  });
+
+  // Captura de lecturas
+  //   - btnGuardar → guarda en IndexedDB
+  //   - btnSync    → envía al backend
+  //   - listeners online/offline actualizan contador
+  //   - funciones: guardarLectura(), sincronizarLecturas(), actualizarEstado()
+
+  // Logout
+  document.getElementById('logoutBtn')?.addEventListener('click', () => {
+    localStorage.clear();
+    window.location.href = 'login.html';
+  });
+});
+
+// Inyección de header
+async function cargarHeader() {
+  const c = document.getElementById('header-container');
+  if (!c) return;
+  const resp = await fetch('./components/header.html');
+  c.innerHTML = await resp.text();
+}
+
+// Mostrar nombre de LS
+function mostrarNombreUsuario() {
+  const s = document.getElementById('userName');
+  s && (s.textContent = localStorage.getItem('usuario_nombre') || 'Fontanero');
+}
+
+
+js/perfil.js
+
+document.addEventListener('DOMContentLoaded', async () => {
+  redirigirSiNoToken();
+  // Inyectar header y nombre
+  await cargarHeader();
+  mostrarNombreUsuario();
+
+  try {
+    // Verificar token
+    const ver = await fetch(`${API_BASE_URL}/auth/verify`, { headers: getHeadersAuth() });
+    const { success, payload } = await ver.json();
+    if (!success) throw new Error();
+
+    // Obtener perfil propio
+    const me = await fetch(`${API_BASE_URL}/usuarios/${payload.id}`, { headers: getHeadersAuth() });
+    if (!me.ok) throw new Error();
+    const usuario = await me.json();
+
+    // Rellenar campos
+    document.getElementById('profileName').innerText  = usuario.nombre;
+    document.getElementById('profileEmail').innerText = usuario.email;
+    document.getElementById('profileRole').innerText  = usuario.rol;
+    document.getElementById('profileState').innerText = usuario.estado;
+  } catch {
+    alert('❌ No se pudo cargar datos de perfil');
+  }
+
+  // Logout
+  document.getElementById('logoutBtn')?.addEventListener('click', () => {
+    localStorage.clear();
+    window.location.href = 'login.html';
+  });
+});
+
+
+offline_db/indexeddb.js
+
+const indexedDBLecturas = (() => {
+  const DB_NAME = 'sicah_offline', STORE = 'lecturas', VER = 1;
+  let db;
+
+  function abrirDB() { /* abre/crea DB y objectStore */ }
+  function add(lect)    { /* guarda lecturas */ }
+  function getAll()     { /* lee todas */ }
+  function delete(id)   { /* elimina por id */ }
+  function count()      { /* cuenta registros */ }
+
+  return { add, getAll, delete, count };
+})();
+
+
+login.js y manifest.json y service-worker.js
+login.js: peticiones a /auth/login, guarda token + usuario_id + usuario_nombre en localStorage.
+
+manifest.json: PWA installable.
+
+service-worker.js: caching de urlsToCache y fallback a index.html.
+
+Cambios en el Backend (Node.js + Express)
+
+Nuevo middleware canViewSelfOrAdmin.js
+
+function canViewSelfOrAdmin(req, res, next) {
+  const idReq = +req.params.id;
+  if (req.user.rol === 'admin' || req.user.id === idReq) return next();
+  return res.status(403).json({ mensaje: 'Acceso denegado.' });
+}
+module.exports = canViewSelfOrAdmin;
+
+
+Rutas de usuarios actualizadas (usuarios.routes.js)
+
+const router = require('express').Router();
+const verifyToken = require('../../middlewares/verifyToken');
+const checkRole   = require('../../middlewares/checkRole');
+const canViewSelf = require('../../middlewares/canViewSelfOrAdmin');
+const { validar } = require('../../middlewares/validateRequest');
+const ctrl        = require('./usuarios.controller');
+
+router.use(verifyToken);
+router.get('/',      checkRole('admin'),         ctrl.obtenerUsuarios);
+router.get('/:id',   canViewSelf,                ctrl.obtenerUsuario);
+router.post('/',     checkRole('admin'), [...], validar, ctrl.crearUsuario);
+router.put('/:id',   checkRole('admin'), [...], validar, ctrl.editarUsuario);
+router.patch('/:id/rol',    checkRole('admin'), [...], validar, ctrl.cambiarRol);
+router.patch('/:id/estado', checkRole('admin'), [...], validar, ctrl.cambiarEstado);
+
+module.exports = router;
+
+GET /api/usuarios/:id: admin o el propio usuario → ya no arroja 403 al fontanero sobre su propio ID.
+
+Flujo Final de “Mi Perfil” para Fontanero
+
+Login:
+
+PWA envía POST /api/auth/login con { email, password }.
+
+Recibe { token, usuario: { id, nombre, rol } }.
+
+Guarda en localStorage: token, usuario_id, usuario_nombre.
+
+Acceso a perfil (perfil.html):
+
+global.js valida token con redirigirSiNoToken().
+
+app.js inyecta header y saluda: “¡Hola, Mario López!”.
+
+perfil.js llama a /auth/verify → confirma payload.id=2, rol=fontanero.
+
+Luego llama a /usuarios/2 → pasa canViewSelfOrAdmin y devuelve datos.
+
+Rellena la UI con nombre, email, rol, estado.
+
+Logout:
+
+Desde icono de perfil cierra sesión, borra localStorage y redirige a login.html.
+
+
+Con esta documentación otro desarrollador o una IA puede reproducir paso a paso:
+
+Estructura de carpetas
+
+Archivos involucrados
+
+Código inyectable de header
+
+Flujos de login, captura offline, sincronización
+
+Ajustes de middleware y rutas en backend
+
+Cómo se protegen rutas y cómo se expone el perfil propio
+
+¡Listo para presentar en tu tesis o para entregarlo a otra IA como “prompt” base!
+
+
+
+
+

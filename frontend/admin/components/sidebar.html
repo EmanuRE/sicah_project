@@ -1,0 +1,41 @@
+<!-- components/sidebar.html -->
+<nav class="sidebar" id="sidebar">
+  <!-- 1) Logo / Branding + Toggle -->
+  <div class="sidebar-logo">
+    <!-- El toggle va aquí, al lado de SICAH -->
+    <button id="sidebarToggle" class="sidebar-toggle" aria-label="Colapsar menú">
+      <i class="fas fa-bars"></i>
+    </button>
+    <span class="sidebar-logo-text">SICAH</span>
+  </div>
+
+  <!-- 2) Menú principal -->
+  <ul class="sidebar-menu">
+    <li class="sidebar-item">
+      <a href="index.html" class="sidebar-link active">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+    </li>
+    <li class="sidebar-item">
+      <a href="mapa.html" class="sidebar-link">
+        <i class="fas fa-map-marked-alt"></i>
+        <span>Mapa</span>
+      </a>
+    </li>
+    <li class="sidebar-item">
+      <a href="reportes.html" class="sidebar-link">
+        <i class="fas fa-file-alt"></i>
+        <span>Reportes</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 3) Pie de menú (logout) -->
+  <div class="sidebar-footer">
+    <a href="#" id="logoutBtn" class="sidebar-link">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Cerrar Sesión</span>
+    </a>
+  </div>
+</nav>

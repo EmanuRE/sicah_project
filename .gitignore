@@ -1,0 +1,16 @@
+# Excluir archivos de configuración sensibles
+.env
+
+# Excluir node_modules (dependencias)
+node_modules/
+
+# Excluir archivos de log
+*.log
+
+# Excluir archivos generados por IDEs
+.vscode/
+.idea/
+
+# Excluir compilaciones o archivos de salida
+dist/
+build/

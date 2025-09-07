@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa | SICAH Admin</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- CSS Admin -->
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <button id="sidebarToggle" class="sidebar-toggle" aria-label="Colapsar menú">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="sidebar-logo-text">SICAH</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="index.html" class="sidebar-link">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="mapa.html" class="sidebar-link active">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Mapa</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="reportes.html" class="sidebar-link">
+          <i class="fas fa-file-alt"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" id="logoutBtn" class="sidebar-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar Sesión</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left"></div>
+    <div class="header-right">
+      <span class="greeting">¡Hola, <strong id="userName">Usuario</strong>!</span>
+      <div class="profile-dropdown">
+        <button id="profileBtn" class="btn-icon" aria-label="Perfil">
+          <i class="fas fa-user-circle"></i>
+        </button>
+        <ul id="profileMenu" class="dropdown-menu">
+          <li><a href="perfil.html">Mi Perfil</a></li>
+          <li><a href="#" id="logoutBtnFooter">Cerrar Sesión</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="charts">
+      <div id="map" class="map-container"></div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Scripts Admin -->
+  <script src="js/global.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>

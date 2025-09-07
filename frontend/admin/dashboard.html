@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | SICAH Admin</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Admin -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-toggle">
+      <button id="sidebarToggle" aria-label="Colapsar menú">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="sidebar-logo"><span>SICAH</span></div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="index.html" class="sidebar-link active">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="mapa.html" class="sidebar-link">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Mapa</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="reportes.html" class="sidebar-link">
+          <i class="fas fa-file-alt"></i>
+          <span>Reportes</span>
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <a href="#" id="logoutBtn" class="sidebar-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Cerrar Sesión</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <button id="sidebarToggle" class="btn-icon" aria-label="Toggle sidebar">
+      <i class="fas fa-bars"></i>
+    </button>
+    <span class="header-logo-text">SICAH</span>
+    <span class="greeting">¡Hola, <strong id="userName">Usuario</strong>!</span>
+  </div>
+  <div class="header-right">
+    <div class="profile-dropdown">
+      <button id="profileBtn" class="btn-icon" aria-label="Perfil">
+        <i class="fas fa-user-circle"></i>
+      </button>
+      <ul id="profileMenu" class="dropdown-menu">
+        <li><a href="perfil.html">Mi Perfil</a></li>
+        <li><a href="#" id="logoutBtnFooter">Cerrar Sesión</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- KPI Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <i class="kpi-icon fas fa-users"></i>
+        <div class="kpi-info">
+          <span class="kpi-value" id="cardUsuarios">0</span>
+          <span class="kpi-label">Usuarios</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <i class="kpi-icon fas fa-tint"></i>
+        <div class="kpi-info">
+          <span class="kpi-value" id="cardContadores">0</span>
+          <span class="kpi-label">Contadores</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <i class="kpi-icon fas fa-clock"></i>
+        <div class="kpi-info">
+          <span class="kpi-value" id="cardLecturas">0</span>
+          <span class="kpi-label">Lecturas Pendientes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts">
+      <canvas id="graficoLecturasMensuales" height="120"></canvas>
+    </section>
+
+    <!-- Data Table Section -->
+    <section class="table-section">
+      <h2 class="table-title">Últimas Lecturas</h2>
+      <div class="data-table-container">
+        <div class="data-table-actions">
+          <input type="text" class="data-table-search" placeholder="🔍 Buscar..." />
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Contador</th>
+              <th>Valor (m³)</th>
+              <th>Fontanero</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="tableBodyRecientes"></tbody>
+        </table>
+        <div class="data-table-pagination">
+          <button class="btn-icon data-table-prev"><i class="fas fa-chevron-left"></i></button>
+          <span class="data-table-page-info">
+            Página <span id="currentPage">1</span> de <span id="totalPages">1</span>
+          </span>
+          <button class="btn-icon data-table-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <!-- 1) Chart.js para gráficas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- 2) Lógica común y fetch: global.js -->
+  <script src="js/global.js"></script>
+  <!-- 3) Interacción UI: admin.js -->
+  <script src="js/admin.js"></script>
+  <!-- 4) Dashboard: KPI, gráfico y tabla -->
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
